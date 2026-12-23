@@ -18,7 +18,7 @@
             padding: 40px 20px;
         }
 
-        /* Сетка карточек (пока одна) */
+        /* Сетка карточек */
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -60,7 +60,6 @@
             padding: 10px;
             overflow: hidden;
         }
-        /* Если захотите вставить картинку, используйте <img> внутри .card-preview */
 
         /* Нижняя часть карточки */
         .card-footer {
@@ -165,13 +164,25 @@
 <body>
 
     <div class="grid">
-        <!-- Карточка плеебла -->
-        <div class="card" onclick="startGame()">
+        <!-- Первая карточка -->
+        <div class="card" onclick="startGame('playables/IslandAdventure.html')">
             <div class="card-preview">Island Adventure</div>
             <div class="card-footer">
                 <div class="card-info">
                     <span class="badge">PLAYABLE</span>
                     <span class="card-title">IslandAdventure</span>
+                </div>
+                <div class="click-icon">☝</div>
+            </div>
+        </div>
+
+        <!-- Вторая карточка -->
+        <div class="card" onclick="startGame('playables/GalleryZoom.html')">
+            <div class="card-preview">Gallery Zoom</div>
+            <div class="card-footer">
+                <div class="card-info">
+                    <span class="badge">PLAYABLE</span>
+                    <span class="card-title">GalleryZoom</span>
                 </div>
                 <div class="click-icon">☝</div>
             </div>
@@ -187,18 +198,18 @@
     </div>
 
     <script>
-        function startGame() {
+        function startGame(gameUrl) {
             const container = document.getElementById('game-container');
             const frame = document.getElementById('game-frame');
 
             container.classList.add('active');
             // Перезапуск с нуля
             frame.src = '';
-            frame.src = 'playables/IslandAdventure.html';
+            frame.src = gameUrl;
         }
 
         function closeGame(event) {
-            event.stopPropagation(); // чтобы клик по крестику не всплывал
+            event.stopPropagation();
             const container = document.getElementById('game-container');
             const frame = document.getElementById('game-frame');
 
