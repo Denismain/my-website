@@ -35,8 +35,8 @@
             display: none;
         }
         #game-frame {
-            width: 384px;
-            height: 684px;
+            width: 800px;
+            height: 600px;
             border: none;
             border-radius: 8px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.15);
@@ -46,15 +46,21 @@
 </head>
 <body>
     <h1>Page</h1>
-    <button onclick="showGame()">Запустить игру</button>
+    <button id="play-btn" onclick="showGame()">Запустить игру</button>
 
     <div id="game-container">
-        <iframe id="game-frame" src="playables/IslandAdventure.html" allowfullscreen></iframe>
+        <!-- src НЕ указываем сразу! -->
+        <iframe id="game-frame" allowfullscreen></iframe>
     </div>
 
     <script>
         function showGame() {
-            document.getElementById('game-container').style.display = 'block';
+            const container = document.getElementById('game-container');
+            const frame = document.getElementById('game-frame');
+
+            // Показываем контейнер и задаём src только при клике
+            container.style.display = 'block';
+            frame.src = 'playables/IslandAdventure.html';
         }
     </script>
 </body>
